@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+# Select a non-interactive backend for batch processing and CI.
+plt.switch_backend("Agg")
 
 
 def generate_plots(
