@@ -41,10 +41,12 @@ def interpolate_valid_segments(
     if valid_indices.size < 2:
         return output
 
+    # Break at invalid samples, long gaps or backwards timestamps. Equal timestamps
+    # stay in one segment and are collapsed below.
     gaps = (
         (np.diff(valid_indices) > 1)
         | (np.diff(source_t[valid_indices]) > max_gap_s)
-        | (np.diff(source_t[valid_indices]) <= 0)
+        | (np.diff(source_t[valid_indices]) < 0)
     )
     segments = np.split(valid_indices, np.flatnonzero(gaps) + 1)
 
