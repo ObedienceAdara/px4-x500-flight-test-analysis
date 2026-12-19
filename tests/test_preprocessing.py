@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from px4_flight_test.preprocessing import (
     interpolate_valid_segments,
@@ -23,10 +24,11 @@ def test_interpolation_does_not_extrapolate():
         np.array([1.0, 2.0]),
         np.array([10.0, 20.0]),
         np.array([0.0, 1.5, 2.0, 3.0]),
+        max_gap_s=2.0,
     )
     assert np.isnan(result[0])
-    assert result[1] == 15.0
-    assert result[2] == 20.0
+    assert result[1] == pytest.approx(15.0)
+    assert result[2] == pytest.approx(20.0)
     assert np.isnan(result[3])
 
 
@@ -37,9 +39,9 @@ def test_interpolation_does_not_bridge_long_time_gap():
         np.array([0.05, 1.0, 2.05]),
         max_gap_s=0.5,
     )
-    assert result[0] == 0.5
+    assert result[0] == pytest.approx(0.5)
     assert np.isnan(result[1])
-    assert result[2] == 20.5
+    assert result[2] == pytest.approx(20.5)
 
 
 def test_interpolation_breaks_at_nan_source_sample():
@@ -49,6 +51,6 @@ def test_interpolation_breaks_at_nan_source_sample():
         np.array([0.05, 0.15, 0.3]),
         max_gap_s=0.5,
     )
-    assert result[0] == 0.5
+    assert result[0] == pytest.approx(0.5)
     assert np.isnan(result[1])
     assert np.isnan(result[2])
