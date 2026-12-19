@@ -2,7 +2,19 @@
 
 ## General controls
 
-For every run, record test ID/run ID, UTC date/time, PX4 version and commit, Gazebo version, vehicle and world, simulation speed, mission filename/hash, parameter snapshot, ULog filename/hash, operator notes and deviations.
+For every run, record:
+
+- Test ID and run ID.
+- UTC date/time.
+- PX4 version and full Git commit.
+- Gazebo version, vehicle and world.
+- Simulation speed factor.
+- Mission filename and SHA-256.
+- QGroundControl home/reference coordinates and altitude convention.
+- PX4 local-position reference (latitude/longitude/altitude) when available.
+- Parameter snapshot and any changes.
+- ULog filename and SHA-256.
+- Operator notes and deviations.
 
 The same vehicle, world, mission, initial conditions and environment must be used within a comparison unless a variable is explicitly under study.
 
@@ -16,19 +28,21 @@ The same vehicle, world, mission, initial conditions and environment must be use
 
 **Objective:** evaluate vertical tracking around defined altitude setpoint changes.
 
-**Planned sequence:** take off to 5 m; hold; command 8 m; hold; return to 5 m; land. Use the same hold duration and mission for each repetition.
+**Planned sequence:** take off to 5 m relative altitude; hold; command 8 m relative altitude at the same horizontal reference; hold; return to 5 m; land. Use identical hold durations and mission geometry for each repetition.
 
 **Metrics:** vertical RMSE, mean signed error, 95th percentile absolute error, step overshoot and settling time.
 
-**Cautions:** determine setpoint step times from the recorded setpoint data. Do not calculate one overshoot value across an entire mission. Confirm altitude = -NED z.
+**Cautions:** determine step times from the recorded setpoint signal. Do not calculate one overshoot value across an entire mission. Confirm altitude = -NED z. Confirm the mission's altitude frame is relative to home, and check that the PX4 local-position reference is consistent.
 
 ## FT-002 — Horizontal square-waypoint tracking
 
 **Objective:** quantify horizontal position tracking on a repeatable square path.
 
-**Planned path:** local N/E offsets (0,0), (20,0), (20,20), (0,20), (0,0) metres at 8 m relative altitude. Confirm how the exported QGroundControl mission represents these points and its altitude reference.
+**Planned local path:** N/E offsets (0,0), (20,0), (20,20), (0,20), (0,0) metres at 8 m relative altitude.
 
-**Repetitions:** three valid baseline runs.
+**Mission-coordinate requirement:** QGroundControl mission waypoints are geodetic latitude/longitude coordinates, not local N/E coordinates. Select and record a fixed home/reference latitude and longitude. Convert the proposed small N/E offsets to nearby geodetic waypoints using a WGS-84 local tangent-plane calculation (or GeographicLib), then export and inspect the .plan file. Do not type N/E offsets into latitude/longitude fields. During the first run, compare the resulting PX4 local position setpoints with the intended local square and document the relationship between the QGC home position and PX4 local-position reference.
+
+**Repetitions:** three valid baseline runs using the identical mission file and home/reference setup.
 
 **Metrics:** horizontal RMSE, mean error, 95th percentile, maximum error, vertical RMSE, measured path length, flight duration and available attitude/rate statistics.
 
@@ -38,11 +52,11 @@ The same vehicle, world, mission, initial conditions and environment must be use
 
 **Repetitions:** three valid runs per condition.
 
-**Controlled variables:** identical mission file/hash, vehicle, world, PX4 commit, Gazebo version, simulation speed, altitude, initial setup and all other parameters.
+**Controlled variables:** identical mission file/hash, home/reference coordinates, vehicle, world, PX4 commit, Gazebo version, simulation speed, altitude, initial setup and all other parameters.
 
 **Independent variable:** MPC_XY_CRUISE only.
 
-**Important:** verify that the mission contains no explicit speed command that supersedes this parameter. Confirm the value on PX4 before every run and preserve a parameter snapshot.
+**Important:** verify the mission contains no explicit speed command that supersedes this parameter. Confirm the value on PX4 before every run and preserve a parameter snapshot.
 
 ## FT-004 — Disturbance response (deferred)
 
