@@ -2,26 +2,41 @@ run_id: "<TEST-ID>-<CONDITION>-R01"
 test_id: "FT-000"
 date_utc: null
 operator: "Obedience Adara"
+
 software:
   px4_version: "v1.17.0"
   px4_commit: null
   gazebo_version: null
   analysis_package_version: "0.1.0"
+
 simulation:
   vehicle: "gz_x500"
   world: "default"
   speed_factor: 1.0
   host_os: null
   wsl_version: null
+
 mission:
   file: null
   sha256: null
+  qgc_home_latitude_deg: null
+  qgc_home_longitude_deg: null
+  altitude_frame: "relative_to_home"
+
+px4_local_reference:
+  ref_latitude_deg: null
+  ref_longitude_deg: null
+  ref_altitude_m: null
+  captured_from_ulog: false
+
 parameters:
   snapshot_file: null
   values: {}
+
 recording:
   ulog_file: null
   sha256: null
+
 outcome:
   mission_completed: false
   landed: false

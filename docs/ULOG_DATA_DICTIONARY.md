@@ -1,6 +1,6 @@
 # ULog data dictionary
 
-The field names below are expected PX4 topic concepts. The exact ULog representation must be checked against an actual v1.17 recording; array fields may be exposed as a vector column or indexed columns such as q[0].
+The field names below are expected PX4 topic concepts. The exact ULog representation must be checked against an actual v1.17 recording; vector fields may be exposed as a vector column or indexed columns such as q[0].
 
 ## Core topics
 
@@ -21,15 +21,18 @@ The field names below are expected PX4 topic concepts. The exact ULog representa
 | vehicle_attitude_setpoint | Desired attitude, where recorded |
 | vehicle_local_position validity flags | Filter invalid estimate samples |
 
-## Conventions
+## Coordinate and reference conventions
 
 - PX4 local position is NED: x north, y east, z down.
 - Relative altitude is calculated as -z when the local origin is the reference.
-- vehicle_attitude.q is a quaternion with Hamilton ordering (w, x, y, z).
-- vehicle_angular_velocity.xyz is a body-frame FRD angular-rate vector in rad/s.
+- QGroundControl waypoint coordinates are global geodetic latitude/longitude; they are not local N/E metre offsets.
+- Where present in the logged `vehicle_local_position` topic, `ref_lat`, `ref_lon` and `ref_alt` describe the local-position reference. Inspect the actual log before assuming these fields exist.
+- The QGC home coordinate and PX4 local estimator reference must be recorded and their relationship checked before interpreting a local-NED waypoint trajectory.
+- `vehicle_attitude.q` is a quaternion with Hamilton ordering (w, x, y, z).
+- `vehicle_angular_velocity.xyz` is a body-frame FRD angular-rate vector in rad/s.
 - Rate setpoints are expected in rad/s.
 - ULog timestamps are normally microseconds relative to boot; convert to seconds and use one common time origin for alignment.
 
 ## Verification rule
 
-Do not hard-code an assumption merely because it appears here. Inspect each real log with the inspect command before relying on field names or topic instances.
+Do not hard-code an assumption merely because it appears here. Inspect each real log with the `inspect` command before relying on field names or topic instances.
