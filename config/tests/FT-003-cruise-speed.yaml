@@ -1,0 +1,37 @@
+id: FT-003
+name: Cruise-speed configuration comparison
+status: planned
+objective: Compare X500 mission tracking under two documented horizontal cruise-speed settings.
+vehicle: gz_x500
+world: default
+simulation_speed_factor: 1.0
+mission:
+  file: config/missions/x500-square-20m.plan
+  waypoint_speed_commands: none
+independent_variable:
+  parameter: MPC_XY_CRUISE
+  conditions:
+    - label: cruise_3ms
+      value: 3.0
+    - label: cruise_5ms
+      value: 5.0
+controlled_variables:
+  - mission file and hash
+  - vehicle model
+  - PX4 commit
+  - Gazebo version and world
+  - simulation speed factor
+  - relative altitude
+  - other PX4 parameters
+repetitions_per_condition: 3
+metrics:
+  - horizontal_rmse_m
+  - horizontal_p95_error_m
+  - horizontal_max_error_m
+  - measured_path_length_m
+  - flight_duration_s
+  - angular_rate_tracking_rmse_rad_s
+interpretation:
+  - Three repetitions are descriptive evidence, not a significance test.
+  - Do not infer that one cruise speed is universally better.
+  - Confirm the parameter took effect in each run.

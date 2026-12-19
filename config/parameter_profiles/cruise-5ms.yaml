@@ -1,0 +1,5 @@
+profile: cruise-5ms
+status: planned
+description: FT-003 condition B. Verify this value on the running PX4 build.
+parameters:
+  MPC_XY_CRUISE: 5.0

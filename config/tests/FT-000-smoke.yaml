@@ -1,0 +1,22 @@
+id: FT-000
+name: SITL integration and logger smoke test
+status: planned
+objective: Verify PX4/Gazebo startup, X500 availability, takeoff/landing and ULog recording.
+vehicle: gz_x500
+world: default
+simulation_speed_factor: 1.0
+repetitions: 1
+procedure:
+  - Launch PX4 SITL with the Gazebo X500 target.
+  - Confirm PX4 initialises and the vehicle is present.
+  - Verify telemetry is available.
+  - Perform a short takeoff, hover and landing sequence.
+  - Locate and inspect the resulting ULog.
+acceptance:
+  - PX4 and Gazebo initialise without a blocking error.
+  - The smoke-test sequence completes.
+  - A ULog recording is created.
+  - Core position and setpoint topics are present or their absence is documented for logger follow-up.
+not_claimed:
+  - No physical flight.
+  - No performance benchmark.

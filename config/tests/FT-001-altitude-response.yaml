@@ -1,0 +1,28 @@
+id: FT-001
+name: Altitude step-response evaluation
+status: planned
+objective: Evaluate vertical tracking and time-domain response to defined altitude setpoint changes.
+vehicle: gz_x500
+world: default
+simulation_speed_factor: 1.0
+repetitions: 3
+mission:
+  file: config/missions/altitude-step.plan
+  planned_sequence:
+    - take off to 5 m relative altitude
+    - hold for 10 s
+    - command 8 m relative altitude
+    - hold for 10 s
+    - return to 5 m relative altitude
+    - land
+metrics:
+  - vertical_rmse_m
+  - vertical_mean_signed_error_m
+  - vertical_p95_absolute_error_m
+  - step_overshoot_percent
+  - step_settling_time_s
+acceptance:
+  - Mission completes and lands.
+  - Required altitude state and setpoint data overlap.
+  - Step start, direction and final setpoint are identifiable.
+  - Data-quality checks pass before response metrics are accepted.

@@ -1,0 +1,5 @@
+profile: cruise-3ms
+status: planned
+description: FT-003 condition A. Apply only after confirming no mission item overrides waypoint speed.
+parameters:
+  MPC_XY_CRUISE: 3.0

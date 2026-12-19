@@ -1,0 +1,30 @@
+run_id: "<TEST-ID>-<CONDITION>-R01"
+test_id: "FT-000"
+date_utc: null
+operator: "Obedience Adara"
+software:
+  px4_version: "v1.17.0"
+  px4_commit: null
+  gazebo_version: null
+  analysis_package_version: "0.1.0"
+simulation:
+  vehicle: "gz_x500"
+  world: "default"
+  speed_factor: 1.0
+  host_os: null
+  wsl_version: null
+mission:
+  file: null
+  sha256: null
+parameters:
+  snapshot_file: null
+  values: {}
+recording:
+  ulog_file: null
+  sha256: null
+outcome:
+  mission_completed: false
+  landed: false
+  accepted_for_analysis: false
+  exclusion_reason: null
+  operator_notes: []

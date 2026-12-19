@@ -1,0 +1,33 @@
+id: FT-002
+name: Horizontal square-waypoint tracking
+status: planned
+objective: Quantify horizontal tracking on a repeatable square waypoint mission.
+vehicle: gz_x500
+world: default
+simulation_speed_factor: 1.0
+repetitions: 3
+mission:
+  file: config/missions/x500-square-20m.plan
+  reference_frame: local_NED
+  relative_altitude_m: 8.0
+  planned_points_north_east_m:
+    - [0.0, 0.0]
+    - [20.0, 0.0]
+    - [20.0, 20.0]
+    - [0.0, 20.0]
+    - [0.0, 0.0]
+metrics:
+  - horizontal_rmse_m
+  - horizontal_mean_error_m
+  - horizontal_p95_error_m
+  - horizontal_max_error_m
+  - vertical_rmse_m
+  - measured_path_length_m
+  - flight_duration_s
+  - attitude_statistics
+  - angular_rate_tracking_rmse_rad_s
+acceptance:
+  - The exact same mission file is used for all baseline repetitions.
+  - Mission hash and PX4 parameter snapshot are stored per run.
+  - Position and setpoint time coverage overlaps.
+  - Invalid local-position intervals are excluded and reported.

@@ -1,0 +1,11 @@
+profile: baseline
+status: capture_from_running_px4
+description: Record actual values from the user's PX4 v1.17.0 SITL build before the baseline campaign.
+parameters:
+  MPC_XY_CRUISE: null
+  MPC_XY_VEL_MAX: null
+  MPC_Z_VEL_MAX_UP: null
+  MPC_Z_VEL_MAX_DN: null
+notes:
+  - Null means not yet measured; do not substitute an assumed default.
+  - Save a PX4 parameter export with each run.
