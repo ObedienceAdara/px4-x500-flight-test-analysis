@@ -18,7 +18,11 @@ from px4_flight_test.metrics.trajectory import trajectory_metrics
 from px4_flight_test.preprocessing import interpolate_valid_segments, relative_seconds
 from px4_flight_test.quality import validate_topics
 from px4_flight_test.ulog_reader import (
-    get_topic, load_ulog, scalar_field, topic_instances, vector_field
+    get_topic,
+    load_ulog,
+    scalar_field,
+    topic_instances,
+    vector_field,
 )
 
 
