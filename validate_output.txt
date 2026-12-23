@@ -1,0 +1,65 @@
+{
+  "core_topics": {
+    "vehicle_local_position": {
+      "present": true,
+      "instance": 0,
+      "missing_fields": [],
+      "samples": 21804,
+      "finite_timestamps": 21804,
+      "monotonic_non_decreasing": true,
+      "duplicate_timestamps": 22,
+      "median_interval_ms": 8.0,
+      "max_interval_ms": 32.0
+    },
+    "vehicle_local_position_setpoint": {
+      "present": true,
+      "instance": 0,
+      "missing_fields": [],
+      "samples": 1765,
+      "finite_timestamps": 1765,
+      "monotonic_non_decreasing": true,
+      "duplicate_timestamps": 0,
+      "median_interval_ms": 100.0,
+      "max_interval_ms": 116.0
+    }
+  },
+  "recommended_topics": {
+    "vehicle_attitude": {
+      "present": true,
+      "instance": 0,
+      "samples": 43148,
+      "finite_timestamps": 43148,
+      "monotonic_non_decreasing": true,
+      "duplicate_timestamps": 3625,
+      "median_interval_ms": 4.0,
+      "max_interval_ms": 28.0
+    },
+    "vehicle_angular_velocity": {
+      "present": true,
+      "instance": 0,
+      "samples": 17628,
+      "finite_timestamps": 17628,
+      "monotonic_non_decreasing": true,
+      "duplicate_timestamps": 37,
+      "median_interval_ms": 8.0,
+      "max_interval_ms": 28.0
+    },
+    "vehicle_rates_setpoint": {
+      "present": true,
+      "instance": 0,
+      "samples": 8821,
+      "finite_timestamps": 8821,
+      "monotonic_non_decreasing": true,
+      "duplicate_timestamps": 1,
+      "median_interval_ms": 20.0,
+      "max_interval_ms": 36.0
+    }
+  },
+  "position_validity_flags": {
+    "xy_valid": true,
+    "z_valid": true
+  },
+  "dropout_count": 0,
+  "core_pass": true,
+  "warnings": []
+}
